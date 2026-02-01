@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rita 💖 Valentine?</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      background: #fff;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      width: 340px;
+      position: relative;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .buttons {
+      position: relative;
+      height: 90px;
+      margin-top: 25px;
+    }
+
+    button {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      position: absolute;
+      background: #ddd;
+      color: black;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2 id="question">Rita, will you be my Valentine? 💘</h2>
+    <p id="subtext">Choose wisely… your future happiness depends on it 😌</p>
+
+    <div class="buttons">
+      <button id="yes">Yes 💕</button>
+      <button id="no">No 😒</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const question = document.getElementById("question");
+    const subtext = document.getElementById("subtext");
+
+    function moveNoButton() {
+      const card = document.querySelector(".card");
+      const maxX = card.offsetWidth - noBtn.offsetWidth;
+      const maxY = card.offsetHeight - noBtn.offsetHeight;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+
+      subtext.innerText = "Ah ah Rita 😭 why you dey chase No?";
+    }
+
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("click", moveNoButton);
+
+    yesBtn.addEventListener("click", () => {
+      question.innerHTML = "YAYYYY!!! 🎉💖";
+      subtext.innerHTML = "Correct answer 😌 you’re officially my Valentine";
+      document.querySelector(".buttons").innerHTML =
+        "<p>Screenshot this and send it to me 📸😂</p>";
+    });
+  </script>
+
+</body>
+</html>
