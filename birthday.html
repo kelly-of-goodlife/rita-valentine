@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rita’s Birthday 🎂</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffb6c1, #ffe6f0);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      width: 350px;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      background: #ff4d6d;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2 id="title">Rita… 👀</h2>
+    <p id="message">Your birthday surprise is loading 😌</p>
+    <p id="countdown"></p>
+    <button onclick="reveal()">Click if you’re impatient 😏</button>
+  </div>
+
+  <script>
+    const birthday = new Date("February 3, 2026 00:00:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = birthday - now;
+
+      if (diff <= 0) {
+        showBirthday();
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+
+      document.getElementById("countdown").innerHTML =
+        `⏳ ${days} days ${hours} hrs ${mins} mins to go`;
+    }
+
+    function showBirthday() {
+      document.getElementById("title").innerHTML = "🎉 HAPPY BIRTHDAY RITA 🎂";
+      document.getElementById("message").innerHTML =
+        "Today the world decided to be fine 😌💖<br><br>" +
+        "You’re funny, special, and lowkey my favorite person 🤭<br>" +
+        "I hope today makes you smile as much as you make me smile.";
+      document.getElementById("countdown").innerHTML = "🎊🎊🎊";
+    }
+
+    function reveal() {
+      showBirthday();
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+
+</body>
+</html>
