@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rita’s Birthday 🎂</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffb6c1, #ffd6e8);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      text-align: center;
+      width: 300px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 20px;
+      background: #ff4f7a;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #e63b64;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1 id="title">🎁 Locked Message</h1>
+    <p id="message">Only Rita can unlock this birthday message 😌</p>
+    <button onclick="unlock()">Unlock 🔐</button>
+  </div>
+
+  <script>
+    let clicks = 0;
+
+    function unlock() {
+      clicks++;
+
+      if (clicks === 1) {
+        document.getElementById("message").innerHTML =
+          "Hmm 🤔 are you sure you’re Rita?";
+      } 
+      else if (clicks === 2) {
+        document.getElementById("message").innerHTML =
+          "Last chance oo 😏 click again if you’re brave";
+      } 
+      else {
+        document.getElementById("title").innerHTML =
+          "🎉 HAPPY BIRTHDAY RITA 🎂";
+        document.getElementById("message").innerHTML =
+          "Today the world became better because you were born 💖<br><br>" +
+          "You’re funny, special, and lowkey my favorite person 😌<br><br>" +
+          "I’m really glad you’re in my life. Enjoy your day ❤️";
+      }
+    }
+  </script>
+
+</body>
+</html>
